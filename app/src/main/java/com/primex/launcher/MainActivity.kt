@@ -16,7 +16,8 @@ import android.widget.TextView
 
 class MainActivity : Activity() {
     private val background = Color.rgb(16, 17, 20)
-    private val accent = Color.rgb(255, 138, 0)
+    private var contentViewReady = false
+    private var firstResume = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,11 +28,10 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        // Refresh only when the launcher returns to the foreground.
-        if (contentViewReady) renderHome()
+        // Skip the initial resume; refresh only after returning from another app.
+        if (firstResume) firstResume = false
+        else if (contentViewReady) renderHome()
     }
-
-    private var contentViewReady = false
 
     private fun renderHome() {
         val root = LinearLayout(this).apply {
