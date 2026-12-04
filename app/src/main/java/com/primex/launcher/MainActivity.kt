@@ -10,6 +10,7 @@ import android.graphics.Color
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Typeface
+import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
 import android.net.Uri
@@ -47,9 +48,9 @@ class MainActivity : Activity() {
 
     private data class TileHolder(val icon: ImageView, val label: TextView)
 
-    private val pageBackground = Color.rgb(16, 17, 20)
-    private val panel = Color.rgb(29, 31, 37)
-    private val accent = Color.rgb(255, 138, 0)
+    private val pageBackground = Color.argb(174, 12, 14, 20)
+    private val panel = Color.argb(210, 27, 30, 39)
+    private val accent = Color.rgb(255, 155, 64)
     private val muted = 0xFF92949D.toInt()
     private val preferences by lazy {
         getSharedPreferences("prime_launcher_settings", MODE_PRIVATE)
@@ -62,8 +63,10 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = pageBackground
-        window.navigationBarColor = pageBackground
+        window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER)
+        window.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        window.statusBarColor = 0x990C0E14.toInt()
+        window.navigationBarColor = 0x990C0E14.toInt()
         window.decorView.systemUiVisibility = 0
         refreshApps()
         showHome()
@@ -204,7 +207,7 @@ class MainActivity : Activity() {
         val searchCard = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            background = rippleBackground(0xFF1B1D22.toInt(), dp(18).toFloat())
+            background = rippleBackground(0xB820232C.toInt(), dp(19).toFloat())
             setPadding(dp(16), 0, dp(16), 0)
             isClickable = true
             isFocusable = true
@@ -273,19 +276,19 @@ class MainActivity : Activity() {
         val drawerButton = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
-            background = rippleBackground(accent, dp(18).toFloat())
+            background = rippleBackground(0xD9232630.toInt(), dp(18).toFloat())
             isClickable = true
             isFocusable = true
             setOnClickListener { showDrawer() }
         }
-        drawerButton.addView(LauncherIconView("grid", Color.BLACK),
+        drawerButton.addView(LauncherIconView("grid", accent),
             LinearLayout.LayoutParams(dp(19), dp(19)))
         drawerButton.addView(TextView(this).apply {
-            text = "  ALL APPS"
+            text = "  OPEN APP DRAWER"
             textSize = 12f
             letterSpacing = 0.1f
             typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
-            setTextColor(Color.BLACK)
+            setTextColor(Color.WHITE)
         })
         root.addView(drawerButton, LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, dp(54)
@@ -373,7 +376,7 @@ class MainActivity : Activity() {
         val searchPanel = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            background = roundedDrawable(0xFF1B1D22.toInt(), dp(17).toFloat())
+            background = glassDrawable(0xC41B1E27.toInt(), dp(18).toFloat())
             setPadding(dp(15), 0, dp(10), 0)
             addView(LauncherIconView("search"), LinearLayout.LayoutParams(dp(21), dp(21)))
             addView(search, LinearLayout.LayoutParams(0, dp(54), 1f))
@@ -847,6 +850,14 @@ class MainActivity : Activity() {
         if (animationsAllowed()) {
             view.alpha = 0f
             view.animate().alpha(1f).setDuration(140L).start()
+        }
+    }
+
+    private fun glassDrawable(color: Int, radius: Float): GradientDrawable {
+        return GradientDrawable().apply {
+            setColor(color)
+            cornerRadius = radius
+            setStroke(dp(1), 0x28FFFFFF)
         }
     }
 
