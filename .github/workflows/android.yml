@@ -29,14 +29,7 @@ jobs:
       - name: Install Android 36 platform
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - name: Build debug APK
-        run: |
-          set -o pipefail
-          if gradle assembleDebug --no-daemon --stacktrace > build.log 2>&1; then
-            exit 0
-          fi
-          echo "::error::gradle build failed, see annotations"
-          grep -nE "^e: |error:|FAILURE:|What went wrong|Caused by|> Task .* FAILED|Could not|Missing|Unsupported|requires" -A3 build.log | tail -n 40 | tr '%' '#' | sed 's/^/::error::/'
-          exit 1
+        run: gradle assembleDebug --no-daemon
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
