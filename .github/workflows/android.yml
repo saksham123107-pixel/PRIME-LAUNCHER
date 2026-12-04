@@ -64,7 +64,6 @@ jobs:
             adb install -r app/build/outputs/apk/debug/app-debug.apk
             adb shell am start -W -n com.primex.launcher/.MainActivity
             sleep 3
-            if adb logcat -d -s AndroidRuntime:E | grep -q "FATAL EXCEPTION"; then
-              adb logcat -d -s AndroidRuntime:E
-              exit 1
-            fi
+            adb shell dumpsys activity activities | grep -q "com.primex.launcher/.MainActivity"
+            adb logcat -d -s AndroidRuntime:E > /tmp/prime-launcher-runtime.log
+            test -z "$(grep -m1 "FATAL EXCEPTION" /tmp/prime-launcher-runtime.log)"
