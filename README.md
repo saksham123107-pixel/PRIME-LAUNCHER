@@ -1,34 +1,37 @@
-# PRIME-LAUNCHER
+# PRIME Launcher
 
-A lightweight Android home launcher designed for Android 6.0–16 (API 23–36), with emulator-friendly controls.
+A lightweight Android home launcher for Android 6.0–16 (API 23–36), designed for phones and Android emulators.
 
-## Performance-first principles
+## Current features
 
-- Native Kotlin and Android Views; no Compose or AppCompat dependency.
-- No network permission, analytics SDK, telemetry, or background polling.
-- No permanent service, worker, or scheduled task in the core launcher.
-- App discovery happens when the home screen is rendered; the list is refreshed when the launcher returns to the foreground.
-- Small dependency surface: the first version uses Android platform APIs only.
+- PRIME black and orange launcher identity with a custom vector app icon.
+- Registered as an Android HOME app and as a normal launchable app.
+- Home screen with live system clock/date, app search entry and favourites dock.
+- App drawer with searchable, alphabetically sorted installed apps.
+- Long-press app actions: pin/unpin, app info and uninstall (where supported).
+- Settings for app-grid columns, app labels, reduced motion and choosing Android's default home app.
+- Favourites and preferences persist using SharedPreferences.
+- Native Android Views and platform APIs only.
+
+## Performance approach
+
+- No Compose, AppCompat, network permission, analytics or telemetry.
+- No background services, workers, scheduled tasks or polling.
+- Uses a recyclable native GridView for the app drawer; only visible app tiles are created.
+- Screen transitions are short and respect the system animator scale and the launcher's reduced-motion setting.
+- App discovery runs when the launcher starts or returns to the foreground.
 
 ## Build
 
-- JDK 17
-- Android SDK Platform 36
-- Android Gradle Plugin 8.9.2
-
-Open the project in Android Studio and let Gradle sync, or run:
+Requirements: JDK 17, Android SDK Platform 36 and Android Gradle Plugin 8.9.2.
 
 ```bash
 gradle assembleDebug
 ```
-
-The first milestone is a minimal HOME activity with a launchable-app grid. Performance must be measured on real emulators/devices before making RAM or CPU claims.
 
 ## Compatibility
 
 - Minimum SDK: 23 (Android 6.0)
 - Target SDK: 36 (Android 16)
 
-## License
-
-TBD
+RAM and CPU usage must be measured on physical devices/emulators; no unmeasured performance claims are made.
