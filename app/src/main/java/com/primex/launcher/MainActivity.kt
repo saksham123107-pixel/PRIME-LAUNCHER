@@ -335,7 +335,7 @@ class MainActivity : Activity() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(20), dp(18), dp(20), dp(12))
-            setBackgroundColor(pageBackground)
+            setBackgroundColor(Color.TRANSPARENT)
         }
         val header = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -545,7 +545,7 @@ class MainActivity : Activity() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(20), dp(22), dp(20), dp(16))
-            setBackgroundColor(pageBackground)
+            setBackgroundColor(Color.TRANSPARENT)
         }
         val header = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
