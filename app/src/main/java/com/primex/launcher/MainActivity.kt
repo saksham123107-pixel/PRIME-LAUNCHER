@@ -305,32 +305,23 @@ class MainActivity : Activity() {
         currentScreen = Screen.DRAWER
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(20), dp(18), dp(20), dp(12))
+            setPadding(dp(22), dp(18), dp(22), dp(12))
             setBackgroundColor(Color.TRANSPARENT)
         }
+
         val header = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
         header.addView(iconButton("back", "Back to home") { showHome() },
             LinearLayout.LayoutParams(dp(44), dp(44)))
-        val title = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(12), 0, 0, 0)
-        }
-        title.addView(TextView(this).apply {
-            text = "Your apps"
-            textSize = 22f
-            typeface = Typeface.create("sans-serif", Typeface.BOLD)
+        header.addView(TextView(this).apply {
+            text = "Apps"
+            textSize = 23f
+            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
             setTextColor(Color.WHITE)
-        })
-        title.addView(TextView(this).apply {
-            text = apps.size.toString() + " installed"
-            textSize = 11f
-            setTextColor(muted)
-            setPadding(dp(1), dp(2), 0, 0)
-        })
-        header.addView(title, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            setPadding(dp(12), 0, 0, 0)
+        }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         header.addView(iconButton("settings", "Settings") { showSettings() },
             LinearLayout.LayoutParams(dp(44), dp(44)))
         root.addView(header)
@@ -348,31 +339,23 @@ class MainActivity : Activity() {
         val searchPanel = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            background = roundedDrawable(0xC91A1C24.toInt(), dp(19).toFloat())
+            background = roundedDrawable(0x991A1C24.toInt(), dp(18).toFloat())
             setPadding(dp(15), 0, dp(10), 0)
-            addView(LauncherIconView("search"), LinearLayout.LayoutParams(dp(21), dp(21)))
+            addView(LauncherIconView("search", 0xFFBFC1C9.toInt()),
+                LinearLayout.LayoutParams(dp(20), dp(20)))
             addView(search, LinearLayout.LayoutParams(0, dp(54), 1f))
         }
         root.addView(searchPanel, LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, dp(56)
-        ).apply { topMargin = dp(22); bottomMargin = dp(12) })
-
-        root.addView(TextView(this).apply {
-            text = "INSTALLED APPLICATIONS"
-            textSize = 9f
-            letterSpacing = 0.15f
-            typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
-            setTextColor(0xFF858892.toInt())
-            setPadding(dp(3), dp(7), 0, dp(8))
-        })
+            LinearLayout.LayoutParams.MATCH_PARENT, dp(54)
+        ).apply { topMargin = dp(18); bottomMargin = dp(10) })
 
         val grid = GridView(this).apply {
             numColumns = gridColumns()
-            horizontalSpacing = dp(7)
-            verticalSpacing = dp(13)
+            horizontalSpacing = dp(5)
+            verticalSpacing = dp(10)
             stretchMode = GridView.STRETCH_COLUMN_WIDTH
             clipToPadding = false
-            setPadding(0, dp(5), 0, dp(8))
+            setPadding(0, dp(7), 0, dp(8))
             selector = android.graphics.drawable.ColorDrawable(Color.TRANSPARENT)
             overScrollMode = View.OVER_SCROLL_NEVER
         }
@@ -442,15 +425,15 @@ class MainActivity : Activity() {
                     isFocusable = true
                     isClickable = true
                     layoutParams = AbsListView.LayoutParams(
-                        AbsListView.LayoutParams.MATCH_PARENT, dp(98)
+                        AbsListView.LayoutParams.MATCH_PARENT, dp(100)
                     )
                 }
                 val icon = ImageView(this@MainActivity).apply {
                     scaleType = ImageView.ScaleType.FIT_CENTER
                 }
-                tile.addView(icon, LinearLayout.LayoutParams(dp(47), dp(47)))
+                tile.addView(icon, LinearLayout.LayoutParams(dp(49), dp(49)))
                 val label = TextView(this@MainActivity).apply {
-                    textSize = 11f
+                    textSize = 11.5f
                     setTextColor(0xFFE8E9ED.toInt())
                     gravity = Gravity.CENTER
                     maxLines = 2
@@ -515,22 +498,20 @@ class MainActivity : Activity() {
         currentScreen = Screen.SETTINGS
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(20), dp(22), dp(20), dp(16))
+            setPadding(dp(22), dp(18), dp(22), dp(16))
             setBackgroundColor(Color.TRANSPARENT)
         }
+
         val header = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
-        header.addView(actionButton("‹", 44) { showHome() }.apply {
-            textSize = 30f
-            contentDescription = "Back to home"
-        })
+        header.addView(iconButton("back", "Back to home") { showHome() },
+            LinearLayout.LayoutParams(dp(44), dp(44)))
         header.addView(TextView(this).apply {
-            text = "SETTINGS"
-            textSize = 15f
-            letterSpacing = 0.12f
-            typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
+            text = "Settings"
+            textSize = 23f
+            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
             setTextColor(Color.WHITE)
             setPadding(dp(12), 0, 0, 0)
         })
@@ -541,10 +522,10 @@ class MainActivity : Activity() {
         }
         val settingsContent = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(0, dp(20), 0, 0)
+            setPadding(0, dp(12), 0, 0)
         }
 
-        settingsContent.addView(settingHeading("APPEARANCE"))
+        settingsContent.addView(settingHeading("Appearance"))
         val labelsSwitch = Switch(this).apply {
             isChecked = showAppLabels()
             setOnCheckedChangeListener { _, checked ->
@@ -553,7 +534,7 @@ class MainActivity : Activity() {
         }
         settingsContent.addView(settingRow("App labels", "Show names beneath app icons", labelsSwitch))
 
-        val columnsButton = actionButton(gridColumns().toString() + " COLUMNS  ›", 48) {
+        val columnsButton = actionButton(gridColumns().toString() + " columns  ›", 42) {
             val options = arrayOf("3 columns", "4 columns", "5 columns")
             val selected = gridColumns() - 3
             AlertDialog.Builder(this)
@@ -563,12 +544,12 @@ class MainActivity : Activity() {
                     dialog.dismiss()
                     showSettings()
                 }
-                .setNegativeButton("CANCEL", null)
+                .setNegativeButton("Cancel", null)
                 .show()
         }
         settingsContent.addView(settingRow("App grid", "Choose how many app columns to display", columnsButton))
 
-        settingsContent.addView(settingHeading("MOTION"))
+        settingsContent.addView(settingHeading("Motion"))
         val motionSwitch = Switch(this).apply {
             isChecked = preferences.getBoolean(KEY_REDUCE_MOTION, false)
             setOnCheckedChangeListener { _, checked ->
@@ -577,11 +558,11 @@ class MainActivity : Activity() {
         }
         settingsContent.addView(settingRow("Reduce motion", "Use fewer screen transition animations", motionSwitch))
 
-        settingsContent.addView(settingHeading("HOME SCREEN"))
+        settingsContent.addView(settingHeading("Home screen"))
         settingsContent.addView(actionRow(
             "Default home app",
             "Open Android home app settings",
-            "OPEN"
+            "Open"
         ) {
             try {
                 startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
@@ -592,13 +573,13 @@ class MainActivity : Activity() {
         settingsContent.addView(actionRow(
             "Reset favourites",
             "Restore the default home dock",
-            "RESET"
+            "Reset"
         ) {
             AlertDialog.Builder(this)
                 .setTitle("Reset favourites?")
                 .setMessage("Your dock will be restored to its initial apps.")
-                .setNegativeButton("CANCEL", null)
-                .setPositiveButton("RESET") { _, _ ->
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Reset") { _, _ ->
                     preferences.edit().remove(KEY_FAVORITES).apply()
                     refreshApps()
                     showHome()
@@ -607,11 +588,10 @@ class MainActivity : Activity() {
         })
 
         settingsContent.addView(TextView(this).apply {
-            text = "PRIME LAUNCHER  •  VERSION 0.2.0"
-            textSize = 9f
-            letterSpacing = 0.1f
-            setTextColor(0xFF696C75.toInt())
-            setPadding(dp(2), dp(30), 0, dp(12))
+            text = "PRIME Launcher  •  Version 0.2.0"
+            textSize = 10f
+            setTextColor(0xFF92949D.toInt())
+            setPadding(dp(2), dp(28), 0, dp(12))
         })
         scroll.addView(settingsContent)
         root.addView(scroll, LinearLayout.LayoutParams(
@@ -623,39 +603,48 @@ class MainActivity : Activity() {
     private fun settingHeading(value: String): View {
         return TextView(this).apply {
             text = value
-            textSize = 10f
-            letterSpacing = 0.15f
-            typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
-            setTextColor(accent)
-            setPadding(dp(3), dp(18), 0, dp(8))
+            textSize = 13f
+            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+            setTextColor(0xFFD5D6DC.toInt())
+            setPadding(dp(2), dp(22), 0, dp(5))
         }
     }
 
     private fun settingRow(title: String, description: String, control: View): View {
+        val group = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+        }
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            background = roundedDrawable(panel, dp(18).toFloat())
-            setPadding(dp(14), dp(10), dp(10), dp(10))
+            setPadding(dp(2), dp(12), 0, dp(12))
+            minimumHeight = dp(62)
         }
         val textColumn = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         textColumn.addView(TextView(this).apply {
             text = title
-            textSize = 13f
+            textSize = 14f
+            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
             setTextColor(Color.WHITE)
         })
         textColumn.addView(TextView(this).apply {
             text = description
-            textSize = 10f
+            textSize = 11f
             setTextColor(muted)
-            setPadding(0, dp(3), 0, 0)
+            setPadding(0, dp(4), 0, 0)
         })
         row.addView(textColumn, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         row.addView(control)
-        row.layoutParams = LinearLayout.LayoutParams(
+        group.addView(row)
+        group.addView(View(this).apply {
+            setBackgroundColor(0x28FFFFFF)
+        }, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, dp(1)
+        ))
+        group.layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
-        ).apply { bottomMargin = dp(8) }
-        return row
+        )
+        return group
     }
 
     private fun actionRow(title: String, description: String, action: String, callback: () -> Unit): View {
@@ -811,7 +800,7 @@ class MainActivity : Activity() {
             background = wallpaper ?: ColorDrawable(pageBackground)
         }
         backdrop.addView(View(this).apply {
-            background = ColorDrawable(0xB8101118.toInt())
+            background = ColorDrawable(0x99101118.toInt())
             isClickable = false
         }, FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT,
