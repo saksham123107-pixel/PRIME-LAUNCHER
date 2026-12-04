@@ -4,31 +4,35 @@ A lightweight Android home launcher for Android 6.0–16 (API 23–36), designed
 
 ## Current features
 
-- PRIME black and orange launcher identity with a custom legacy vector icon and Android 8+ adaptive icon.
-- Registered as an Android HOME app and as a normal launchable app.
+- Original PRIME P-and-lightning app identity, implemented as Android vector resources.
+- Android 8+ adaptive launcher icon and legacy icon for earlier Android versions.
+- Registered as both Android HOME and regular LAUNCHER activity.
 - Home screen with live system clock/date, app search entry and favourites dock.
 - App drawer with searchable, alphabetically sorted installed apps.
 - Long-press app actions: pin/unpin, app info and uninstall (where supported).
-- Settings for app-grid columns, app labels, reduced motion and choosing Android's default home app.
-- Favourites and preferences persist using SharedPreferences.
+- Settings for app-grid columns, app labels, reduced motion and Android default-home settings.
+- Favourites and preferences persist with SharedPreferences.
 - Native Android Views and platform APIs only.
 
 ## Performance approach
 
 - No Compose, AppCompat, network permission, analytics or telemetry.
 - No background services, workers, scheduled tasks or polling.
-- Uses a recyclable native GridView for the app drawer; only visible app tiles are created.
+- Uses a recyclable native GridView for the app drawer.
 - Screen transitions are short and respect the system animator scale and the launcher's reduced-motion setting.
-- Android 15+ system-bar insets are applied so launcher controls stay clear of status/navigation bars.
 - App discovery runs when the launcher starts or returns to the foreground.
 
-## Build
+## Build and emulator smoke test
 
 Requirements: JDK 17, Android SDK Platform 36 and Android Gradle Plugin 8.9.2.
 
 ```bash
 gradle assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb shell am start -n com.primex.launcher/.MainActivity
 ```
+
+GitHub Actions builds the APK and installs/launches it on an Android 6 (API 23) emulator before uploading the artifact.
 
 ## Compatibility
 
