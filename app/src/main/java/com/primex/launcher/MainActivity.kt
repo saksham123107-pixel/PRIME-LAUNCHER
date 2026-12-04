@@ -21,6 +21,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.WindowInsets
 import android.view.WindowInsetsController
+import android.view.WindowManager
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.GridLayout
@@ -33,13 +34,15 @@ import android.widget.Toast
 
 class MainActivity : Activity() {
     private val bgColor = Color.rgb(16, 17, 20)
-    private val surface = Color.rgb(29, 31, 37)
     private val accent = Color.rgb(255, 138, 0)
+    private val glass = 0x14FFFFFF
+    private val glassStroke = 0x1FFFFFFF
 
     private lateinit var root: LinearLayout
     private lateinit var scroll: ScrollView
     private lateinit var grid: GridLayout
     private lateinit var dockLabel: TextView
+    private lateinit var dockShell: LinearLayout
     private lateinit var dockScroll: HorizontalScrollView
     private lateinit var dockRow: LinearLayout
     private lateinit var emptyState: TextView
@@ -74,7 +77,10 @@ class MainActivity : Activity() {
         root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(22), dp(28), dp(22), dp(14))
-            setBackgroundColor(bgColor)
+            background = GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                intArrayOf(0xBE0A0B0D.toInt(), 0xEA0A0B0D.toInt())
+            )
         }
 
         val topRow = LinearLayout(this).apply {
@@ -88,6 +94,7 @@ class MainActivity : Activity() {
             setTextColor(Color.WHITE)
             typeface = Typeface.create("sans-serif", Typeface.BOLD)
             letterSpacing = 0.13f
+            setShadowLayer(dp(10).toFloat(), 0f, dp(2).toFloat(), 0x99000000.toInt())
         })
         brand.addView(TextView(this).apply {
             text = "YOUR SPACE. YOUR SPEED."
@@ -104,7 +111,7 @@ class MainActivity : Activity() {
             letterSpacing = 0.06f
             gravity = Gravity.CENTER
             setPadding(dp(12), dp(8), dp(12), dp(8))
-            background = roundedDrawable(0xFF292117.toInt(), dp(18).toFloat())
+            background = glassDrawable(dp(18).toFloat(), 0x2BFF8A00, 0x4DFF8A00)
         })
         root.addView(topRow)
 
@@ -117,7 +124,7 @@ class MainActivity : Activity() {
             isClickable = true
             isFocusable = true
             setPadding(dp(12), dp(11), dp(12), dp(11))
-            background = roundedDrawable(0xFF292117.toInt(), dp(12).toFloat())
+            background = glassDrawable(dp(14).toFloat(), 0x24FF8A00, 0x59FF8A00)
             setOnClickListener { openHomeSettings() }
         }
         root.addView(defaultHint, LinearLayout.LayoutParams(
@@ -128,8 +135,8 @@ class MainActivity : Activity() {
         search = EditText(this).apply {
             hint = "Search your apps"
             textSize = 14f
-            setTextColor(0xFFF3F3F5.toInt())
-            setHintTextColor(0xFF858891.toInt())
+            setTextColor(0xFFF5FFFFFF.toInt())
+            setHintTextColor(0xFF8CFFFFFF.toInt())
             setSingleLine(true)
             background = null
             imeOptions = EditorInfo.IME_ACTION_SEARCH
@@ -138,7 +145,7 @@ class MainActivity : Activity() {
         val searchShell = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            background = roundedDrawable(surface, dp(16).toFloat())
+            background = glassDrawable(dp(18).toFloat())
             setPadding(dp(4), 0, dp(4), 0)
             addView(TextView(this@MainActivity).apply {
                 text = "⌕"
@@ -174,9 +181,15 @@ class MainActivity : Activity() {
             addView(dockRow, ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
             ))
+        }
+        dockShell = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = glassDrawable(dp(22).toFloat())
+            setPadding(dp(8), dp(4), dp(8), dp(4))
+            addView(dockScroll)
             visibility = View.GONE
         }
-        root.addView(dockScroll)
+        root.addView(dockShell)
 
         val section = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -305,7 +318,7 @@ class MainActivity : Activity() {
         }
         val visible = pinned.isNotEmpty()
         dockLabel.visibility = if (visible) View.VISIBLE else View.GONE
-        dockScroll.visibility = if (visible) View.VISIBLE else View.GONE
+        dockShell.visibility = if (visible) View.VISIBLE else View.GONE
     }
 
     private fun applyFilter() {
@@ -337,9 +350,9 @@ class MainActivity : Activity() {
             isClickable = true
             isFocusable = true
             background = RippleDrawable(
-                ColorStateList.valueOf(0x33FFFFFF),
-                roundedDrawable(0xFF1D1F25.toInt(), dp(16).toFloat()),
-                roundedDrawable(Color.WHITE, dp(16).toFloat())
+                ColorStateList.valueOf(0x2EFFFFFF),
+                null,
+                roundedDrawable(Color.WHITE, dp(20).toFloat())
             )
             contentDescription = labelText
             setOnClickListener { launchApp(info.activityInfo.packageName) }
@@ -378,9 +391,9 @@ class MainActivity : Activity() {
             isClickable = true
             isFocusable = true
             background = RippleDrawable(
-                ColorStateList.valueOf(0x33FFFFFF),
-                roundedDrawable(0xFF1D1F25.toInt(), dp(14).toFloat()),
-                roundedDrawable(Color.WHITE, dp(14).toFloat())
+                ColorStateList.valueOf(0x2EFFFFFF),
+                null,
+                roundedDrawable(Color.WHITE, dp(16).toFloat())
             )
             contentDescription = labelText
             setOnClickListener { launchApp(info.activityInfo.packageName) }
@@ -462,6 +475,12 @@ class MainActivity : Activity() {
     }
 
     private fun applyEdgeToEdge() {
+        if (Build.VERSION.SDK_INT >= 31) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
+            val params = window.attributes
+            params.blurBehindRadius = dp(40)
+            window.attributes = params
+        }
         if (Build.VERSION.SDK_INT >= 30) {
             window.setDecorFitsSystemWindows(false)
             window.insetsController?.setSystemBarsAppearance(
@@ -526,6 +545,18 @@ class MainActivity : Activity() {
         return GradientDrawable().apply {
             setColor(color)
             cornerRadius = radius
+        }
+    }
+
+    private fun glassDrawable(
+        radius: Float,
+        fill: Int = glass,
+        stroke: Int = glassStroke
+    ): GradientDrawable {
+        return GradientDrawable().apply {
+            setColor(fill)
+            cornerRadius = radius
+            setStroke(dp(1), stroke)
         }
     }
 
