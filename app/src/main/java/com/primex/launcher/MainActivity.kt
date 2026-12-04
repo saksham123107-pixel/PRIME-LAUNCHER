@@ -146,23 +146,37 @@ class MainActivity : Activity() {
             setPadding(dp(22), dp(18), dp(22), dp(14))
             setBackgroundColor(pageBackground)
         }
+
         val header = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
+        val brandMark = FrameLayout(this).apply {
+            background = roundedDrawable(0xFFFF9B40.toInt(), dp(13).toFloat())
+            addView(TextView(this@MainActivity).apply {
+                text = "P"
+                textSize = 21f
+                typeface = Typeface.create("sans-serif-black", Typeface.NORMAL)
+                setTextColor(0xFF17120E.toInt())
+                gravity = Gravity.CENTER
+            }, FrameLayout.LayoutParams(dp(40), dp(40), Gravity.CENTER))
+        }
+        header.addView(brandMark, LinearLayout.LayoutParams(dp(42), dp(42)).apply {
+            marginEnd = dp(11)
+        })
         val brand = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         brand.addView(TextView(this).apply {
             text = "PRIME"
-            textSize = 20f
+            textSize = 18f
             setTextColor(Color.WHITE)
-            letterSpacing = 0.14f
+            letterSpacing = 0.16f
             typeface = Typeface.create("sans-serif", Typeface.BOLD)
         })
         brand.addView(TextView(this).apply {
-            text = "HOME, SIMPLIFIED"
+            text = "YOUR SPACE"
             textSize = 9f
             setTextColor(muted)
-            letterSpacing = 0.13f
+            letterSpacing = 0.18f
             setPadding(dp(1), dp(2), 0, 0)
         })
         header.addView(brand, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
@@ -173,36 +187,48 @@ class MainActivity : Activity() {
         val hero = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_VERTICAL
+            background = glassDrawable(0x6B20232D, dp(26).toFloat())
+            setPadding(dp(20), dp(22), dp(20), dp(22))
+            elevation = dp(3).toFloat()
         }
-        hero.addView(TextView(this).apply {
-            text = "YOUR SPACE. YOUR SPEED."
-            textSize = 10f
+        val heroEyebrow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        heroEyebrow.addView(View(this).apply {
+            background = roundedDrawable(accent, dp(4).toFloat())
+        }, LinearLayout.LayoutParams(dp(7), dp(7)).apply { marginEnd = dp(8) })
+        heroEyebrow.addView(TextView(this).apply {
+            text = "A MOMENT FOR YOU"
+            textSize = 9f
             letterSpacing = 0.18f
             typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
-            setTextColor(accent)
+            setTextColor(0xFFB7B8C0.toInt())
         })
+        hero.addView(heroEyebrow)
         hero.addView(TextClock(this).apply {
             format12Hour = "h:mm"
             format24Hour = "HH:mm"
-            textSize = 70f
+            textSize = 76f
             setTextColor(Color.WHITE)
             typeface = Typeface.create("sans-serif-light", Typeface.NORMAL)
             includeFontPadding = false
-            setPadding(0, dp(8), 0, dp(3))
+            setPadding(0, dp(9), 0, dp(2))
             gravity = Gravity.START
             contentDescription = "Current time"
         })
         hero.addView(TextClock(this).apply {
-            format12Hour = "EEEE, d MMMM"
-            format24Hour = "EEEE, d MMMM"
-            textSize = 14f
-            setTextColor(0xFFA6A8B0.toInt())
-            setPadding(dp(2), 0, 0, 0)
+            format12Hour = "EEEE  •  d MMMM"
+            format24Hour = "EEEE  •  d MMMM"
+            textSize = 13f
+            letterSpacing = 0.02f
+            setTextColor(0xFFB0B2BC.toInt())
+            setPadding(dp(2), dp(3), 0, 0)
             contentDescription = "Current date"
         })
         root.addView(hero, LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
-        ).apply { topMargin = dp(12); bottomMargin = dp(16) })
+        ).apply { topMargin = dp(24); bottomMargin = dp(20) })
 
         val searchCard = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -211,19 +237,21 @@ class MainActivity : Activity() {
             setPadding(dp(16), 0, dp(16), 0)
             isClickable = true
             isFocusable = true
+            elevation = dp(2).toFloat()
             setOnClickListener { showDrawer(focusSearch = true) }
         }
-        searchCard.addView(LauncherIconView("search"), LinearLayout.LayoutParams(dp(22), dp(22)))
+        searchCard.addView(LauncherIconView("search", 0xFFFFB16C.toInt()),
+            LinearLayout.LayoutParams(dp(21), dp(21)))
         searchCard.addView(TextView(this).apply {
-            text = "Search your apps"
+            text = "Search apps"
             textSize = 14f
-            setTextColor(0xFF9B9DA6.toInt())
+            setTextColor(0xFFB0B2BC.toInt())
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(13), 0, 0, 0)
         }, LinearLayout.LayoutParams(0, dp(56), 1f))
         searchCard.addView(TextView(this).apply {
-            text = "↵"
-            textSize = 18f
+            text = "⌕"
+            textSize = 20f
             setTextColor(0xFF777A83.toInt())
         })
         root.addView(searchCard, LinearLayout.LayoutParams(
@@ -233,26 +261,28 @@ class MainActivity : Activity() {
         val favoritesHeader = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(2), dp(28), dp(2), dp(12))
+            setPadding(dp(2), dp(23), dp(2), dp(11))
         }
         favoritesHeader.addView(TextView(this).apply {
-            text = "PINNED"
-            textSize = 11f
-            letterSpacing = 0.16f
+            text = "FAVOURITES"
+            textSize = 10f
+            letterSpacing = 0.17f
             typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
-            setTextColor(0xFFE3E4E8.toInt())
+            setTextColor(0xFFE8E9ED.toInt())
         }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         favoritesHeader.addView(TextView(this).apply {
-            text = "HOLD TO EDIT"
-            textSize = 9f
+            text = "HOLD AN ICON TO EDIT"
+            textSize = 8f
             letterSpacing = 0.08f
-            setTextColor(muted)
+            setTextColor(0xFF858892.toInt())
         })
         root.addView(favoritesHeader)
 
         val dock = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
+            background = glassDrawable(0x77212631, dp(22).toFloat())
+            setPadding(dp(7), dp(5), dp(7), dp(5))
         }
         val favoriteEntries = favoritePackages().mapNotNull { pkg -> apps.firstOrNull { it.packageName == pkg } }
         if (favoriteEntries.isEmpty()) {
@@ -265,9 +295,9 @@ class MainActivity : Activity() {
             })
         } else {
             favoriteEntries.forEach { entry ->
-                dock.addView(favoriteTile(entry), LinearLayout.LayoutParams(0, dp(92), 1f).apply {
-                    marginStart = dp(3)
-                    marginEnd = dp(3)
+                dock.addView(favoriteTile(entry), LinearLayout.LayoutParams(0, dp(88), 1f).apply {
+                    marginStart = dp(2)
+                    marginEnd = dp(2)
                 })
             }
         }
@@ -276,23 +306,24 @@ class MainActivity : Activity() {
         val drawerButton = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
-            background = rippleBackground(0xD9232630.toInt(), dp(18).toFloat())
+            background = rippleBackground(0xD9232630.toInt(), dp(17).toFloat())
             isClickable = true
             isFocusable = true
+            elevation = dp(2).toFloat()
             setOnClickListener { showDrawer() }
         }
         drawerButton.addView(LauncherIconView("grid", accent),
-            LinearLayout.LayoutParams(dp(19), dp(19)))
+            LinearLayout.LayoutParams(dp(18), dp(18)))
         drawerButton.addView(TextView(this).apply {
-            text = "  OPEN APP DRAWER"
-            textSize = 12f
-            letterSpacing = 0.1f
+            text = "  EXPLORE ALL APPS"
+            textSize = 11f
+            letterSpacing = 0.12f
             typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
             setTextColor(Color.WHITE)
         })
         root.addView(drawerButton, LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, dp(54)
-        ).apply { topMargin = dp(16) })
+            LinearLayout.LayoutParams.MATCH_PARENT, dp(50)
+        ).apply { topMargin = dp(14) })
         installScreen(root)
     }
 
@@ -303,7 +334,7 @@ class MainActivity : Activity() {
             setPadding(dp(2), dp(5), dp(2), dp(4))
             isClickable = true
             isFocusable = true
-            background = rippleBackground(0x00101114, dp(14).toFloat())
+            background = rippleBackground(0x332A2D36, dp(16).toFloat())
             setOnClickListener { launchApp(entry) }
             setOnLongClickListener {
                 showAppMenu(entry, this)
@@ -663,7 +694,7 @@ class MainActivity : Activity() {
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            background = roundedDrawable(panel, dp(14).toFloat())
+            background = glassDrawable(panel, dp(16).toFloat())
             setPadding(dp(14), dp(10), dp(10), dp(10))
         }
         val textColumn = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -698,7 +729,7 @@ class MainActivity : Activity() {
             typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
             setTextColor(Color.WHITE)
             gravity = Gravity.CENTER
-            background = rippleBackground(0xFF292117.toInt(), dp(13).toFloat())
+            background = rippleBackground(0xD92B2A28.toInt(), dp(13).toFloat())
             isClickable = true
             isFocusable = true
             setPadding(dp(12), 0, dp(12), 0)
@@ -710,7 +741,7 @@ class MainActivity : Activity() {
 
     private fun iconButton(kind: String, description: String, callback: () -> Unit): View {
         return FrameLayout(this).apply {
-            background = rippleBackground(0xFF1B1D22.toInt(), dp(22).toFloat())
+            background = rippleBackground(0xB8242731.toInt(), dp(22).toFloat())
             isClickable = true
             isFocusable = true
             contentDescription = description
@@ -857,7 +888,7 @@ class MainActivity : Activity() {
         return GradientDrawable().apply {
             setColor(color)
             cornerRadius = radius
-            setStroke(dp(1), 0x28FFFFFF)
+            setStroke(dp(1), 0x35FFFFFF)
         }
     }
 
