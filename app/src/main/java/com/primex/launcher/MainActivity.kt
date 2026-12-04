@@ -317,10 +317,10 @@ class MainActivity : Activity() {
             if (visible) visibleCount++
         }
         emptyState.visibility = if (visibleCount == 0) View.VISIBLE else View.GONE
-        emptyState.text = if (query.isEmpty()) {
-            "No launchable apps found"
-        } else {
-            "No apps match your search"
+        emptyState.text = when {
+            query.isNotEmpty() -> "No apps match your search"
+            installed.size > cells.size -> "Every app is pinned above"
+            else -> "No launchable apps found"
         }
         countLabel.text = if (query.isEmpty()) {
             "${cells.size} INSTALLED"
