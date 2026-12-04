@@ -11,6 +11,7 @@ import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.text.Editable
@@ -413,6 +414,7 @@ class MainActivity : Activity() {
         }
         drawerAdapter = AppGridAdapter(apps)
         grid.adapter = drawerAdapter
+        grid.emptyView = empty
         grid.setOnItemClickListener { _, _, position, _ ->
             drawerAdapter?.getItem(position)?.let { launchApp(it) }
         }
@@ -771,6 +773,22 @@ class MainActivity : Activity() {
 
     private fun installScreen(view: View) {
         setContentView(view)
+        if (Build.VERSION.SDK_INT >= 35) {
+            val left = view.paddingLeft
+            val top = view.paddingTop
+            val right = view.paddingRight
+            val bottom = view.paddingBottom
+            view.setOnApplyWindowInsetsListener { target, insets ->
+                target.setPadding(
+                    left + insets.systemWindowInsetLeft,
+                    top + insets.systemWindowInsetTop,
+                    right + insets.systemWindowInsetRight,
+                    bottom + insets.systemWindowInsetBottom
+                )
+                insets
+            }
+            view.requestApplyInsets()
+        }
         if (animationsAllowed()) {
             view.alpha = 0f
             view.animate().alpha(1f).setDuration(140L).start()

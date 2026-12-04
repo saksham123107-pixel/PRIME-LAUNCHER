@@ -4,7 +4,7 @@ A lightweight Android home launcher for Android 6.0–16 (API 23–36), designed
 
 ## Current features
 
-- PRIME black and orange launcher identity with a custom vector app icon.
+- PRIME black and orange launcher identity with a custom legacy vector icon and Android 8+ adaptive icon.
 - Registered as an Android HOME app and as a normal launchable app.
 - Home screen with live system clock/date, app search entry and favourites dock.
 - App drawer with searchable, alphabetically sorted installed apps.
@@ -19,6 +19,7 @@ A lightweight Android home launcher for Android 6.0–16 (API 23–36), designed
 - No background services, workers, scheduled tasks or polling.
 - Uses a recyclable native GridView for the app drawer; only visible app tiles are created.
 - Screen transitions are short and respect the system animator scale and the launcher's reduced-motion setting.
+- Android 15+ system-bar insets are applied so launcher controls stay clear of status/navigation bars.
 - App discovery runs when the launcher starts or returns to the foreground.
 
 ## Build
