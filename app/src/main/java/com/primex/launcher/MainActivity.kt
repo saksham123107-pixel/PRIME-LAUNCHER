@@ -24,7 +24,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 
 class MainActivity : Activity() {
-    private val background = Color.rgb(16, 17, 20)
+    private val bgColor = Color.rgb(16, 17, 20)
     private val surface = Color.rgb(29, 31, 37)
     private val accent = Color.rgb(255, 138, 0)
     private var contentViewReady = false
@@ -32,8 +32,8 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = background
-        window.navigationBarColor = background
+        window.statusBarColor = bgColor
+        window.navigationBarColor = bgColor
         renderHome()
     }
 
@@ -47,7 +47,7 @@ class MainActivity : Activity() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(22), dp(28), dp(22), dp(14))
-            setBackgroundColor(background)
+            setBackgroundColor(bgColor)
         }
 
         val topRow = LinearLayout(this).apply {
@@ -86,7 +86,7 @@ class MainActivity : Activity() {
             textSize = 14f
             setTextColor(0xFFF3F3F5.toInt())
             setHintTextColor(0xFF858891.toInt())
-            singleLine = true
+            setSingleLine(true)
             background = null
             imeOptions = EditorInfo.IME_ACTION_SEARCH
             setPadding(dp(14), 0, dp(14), 0)
