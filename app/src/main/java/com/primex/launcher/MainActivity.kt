@@ -79,7 +79,7 @@ class MainActivity : Activity() {
             setPadding(dp(22), dp(28), dp(22), dp(14))
             background = GradientDrawable(
                 GradientDrawable.Orientation.TOP_BOTTOM,
-                intArrayOf(0xBE0A0B0D.toInt(), 0xEA0A0B0D.toInt())
+                intArrayOf(0xC90A0B0D.toInt(), 0xEA0A0B0D.toInt())
             )
         }
 
@@ -99,7 +99,7 @@ class MainActivity : Activity() {
         brand.addView(TextView(this).apply {
             text = "YOUR SPACE. YOUR SPEED."
             textSize = 9f
-            setTextColor(0xFF858891.toInt())
+            setTextColor(0xFFA8ABB4.toInt())
             letterSpacing = 0.13f
             setPadding(0, dp(2), 0, 0)
         })
